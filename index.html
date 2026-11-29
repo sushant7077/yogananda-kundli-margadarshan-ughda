@@ -3,276 +3,295 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>योगानंद कुंडली - Vedic Database</title>
+<title>योगानंद - ज्योतिष ज्ञानकोश</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:sans-serif;background:linear-gradient(180deg,#2a0a4a,#1a0533 50%,#ff6d00 100%);min-height:100vh;padding:12px;color:#222}
 .header{text-align:center;color:#fff;padding:16px 8px 8px}
-.header h1{font-size:25px;line-height:1.2}
+.header h1{font-size:26px;line-height:1.2}
 .header p{font-size:12px;opacity:.85}
 .badge{display:inline-block;background:#FFD700;color:#000;font-size:11px;font-weight:800;padding:5px 12px;border-radius:20px;margin-top:8px}
-.tabs{display:flex;overflow-x:auto;gap:6px;margin:12px 0;padding-bottom:4px}
-.tab{background:#fff;border:none;padding:10px 14px;border-radius:20px;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer}
-.tab.on{background:#ff6d00;color:#fff}
-.card{background:#fff;border-radius:18px;padding:16px;margin-top:10px;display:none}
-.card.on{display:block}
+.card{background:#fff;border-radius:18px;padding:16px;margin-top:12px}
 .card h3{font-size:16px;margin-bottom:10px}
 label{font-size:12px;font-weight:700;color:#555;display:block;margin:11px 0 5px}
 input,select{width:100%;padding:12px;border:1.5px solid #eee;border-radius:10px;font-size:15px;background:#f9f7ff}
 .row{display:flex;gap:10px}.row>div{flex:1}
 .btn{width:100%;padding:14px;border:none;border-radius:12px;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(90deg,#ff6d00,#ff9d00);margin-top:14px;cursor:pointer}
-.btn2{background:linear-gradient(90deg,#7b1fa2,#b388ff)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
-.mini{background:linear-gradient(135deg,#fff8e1,#ffe0b2);border-radius:12px;padding:11px;text-align:center}
-.mini small{font-size:11px;color:#888}.mini b{font-size:15px;color:#4a0072;display:block;margin-top:3px}.mini span{font-size:11px;color:#ff6d00;font-weight:700}
+.tabs{display:flex;overflow-x:auto;gap:6px;margin:12px 0;padding-bottom:4px}
+.tab{background:#fff;border:none;padding:10px 14px;border-radius:20px;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer}
+.tab.on{background:#ff6d00;color:#fff}
 table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
-th{background:#2a0a4a;color:#fff;padding:8px 5px;font-size:12px}td{padding:8px 5px;border-bottom:1px solid #f0f0f0;text-align:center}
-.yoga-tag{display:inline-block;background:#e8f5e9;color:#2e7d32;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:700;margin:4px 4px 0 0}
-.dosha-tag{display:inline-block;background:#ffebee;color:#c62828;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:700;margin:4px 4px 0 0}
-.reading{background:#fff8e1;border-left:4px solid #ff6d00;padding:12px;border-radius:10px;font-size:13.5px;line-height:1.7;margin-top:12px}
-.bar{height:10px;background:#eee;border-radius:10px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#7b1fa2,#ff6d00)}
+th{background:#2a0a4a;color:#fff;padding:9px 5px;font-size:12px}td{padding:9px 5px;border-bottom:1px solid #f0f0f0;text-align:center}
+.result{background:#fff8e1;border-left:4px solid #ff6d00;padding:14px;border-radius:10px;font-size:14px;line-height:1.7;margin-top:12px}
 .footer{text-align:center;color:#fff;font-size:11px;padding:14px;opacity:.85;line-height:1.6}
-.bigbox{background:linear-gradient(135deg,#4a0072,#7b1fa2);color:#fff;text-align:center;border-radius:18px;padding:16px;margin-top:10px}
-.bigbox h2{font-size:22px;margin:8px 0}
-.subtab{background:#f3e5f5;border:none;padding:8px 12px;border-radius:20px;font-size:12px;font-weight:700;margin:4px;cursor:pointer}
-.subtab.on{background:#7b1fa2;color:#fff}
 </style>
 </head>
 <body>
-<div class="header"><div style="font-size:44px">🕉️</div><h1>योगानंद कुंडली<br>मार्गदर्शन</h1><p>श्री राजा भर्तृहरी मंदिर, हरंगुळ • सतिश जोशी 8530903377</p><div class="badge">✨ VEDIC DATABASE • 12 RASHI • 9 GRAHA • 27 NAKSHATRA ✨</div></div>
+<div class="header"><div style="font-size:48px">🕉️</div><h1>योगानंद<br>ज्योतिष ज्ञानकोश</h1><p>श्री राजा भर्तृहरी मंदिर, हरंगुळ • सतिश जोशी 8530903377</p><div class="badge">✨ 12 RASHI • 9 GRAHA • 12 BHAV • 27 NAKSHATRA • 108 RULES ✨</div></div>
 
 <div class="tabs">
-<button class="tab on" onclick="showTab(0,this)">📜 Kundali</button>
-<button class="tab" onclick="showTab(1,this)">💑 Milan</button>
-<button class="tab" onclick="showTab(2,this)">🔮 Dainik</button>
-<button class="tab" onclick="showTab(3,this)">📅 Panchang</button>
-<button class="tab" onclick="showTab(4,this)">📆 Saptahik</button>
-<button class="tab" onclick="showTab(5,this)">❓ Prashna</button>
-<button class="tab" onclick="showTab(6,this)">🔢 Ank</button>
-<button class="tab" onclick="showTab(7,this)">📚 Gyan Kosh</button>
+<button class="tab on" onclick="showTab(0,this)">🔮 ग्रह-भाव फल</button>
+<button class="tab" onclick="showTab(1,this)">12 राशी</button>
+<button class="tab" onclick="showTab(2,this)">9 ग्रह</button>
+<button class="tab" onclick="showTab(3,this)">12 भाव</button>
+<button class="tab" onclick="showTab(4,this)">27 नक्षत्रे</button>
+<button class="tab" onclick="showTab(5,this)">✨ योग</button>
+<button class="tab" onclick="showTab(6,this)">⚠️ दोष</button>
+<button class="tab" onclick="showTab(7,this)">💼 करिअर + विवाह</button>
+<button class="tab" onclick="showTab(8,this)">📜 108 नियम</button>
 </div>
 
-<!-- 1 KUNDALI -->
-<div class="card on">
-<h3>📝 जन्म तपशील</h3>
-<label>👤 नाव</label><input id="kName" value="सुशांत जोशी">
-<div class="row"><div><label>📅 जन्म तारीख</label><input type="date" id="kDob" value="1990-01-01"></div><div><label>🕐 जन्म वेळ</label><input type="time" id="kTob" value="10:30"></div></div>
-<label>📍 ठिकाण</label><select id="kPlace" onchange="setCity()"><option value="22.79|86.18">जामशेदपूर</option><option value="19.07|72.87">मुंबई</option><option value="18.52|73.85">पुणे</option><option value="18.96|72.82">सातारा / हरंगुळ</option><option value="28.61|77.20">दिल्ली</option></select>
-<div class="row"><div><label>Lat</label><input id="kLat" value="22.79"></div><div><label>Lon</label><input id="kLon" value="86.18"></div></div>
-<button class="btn" onclick="makeKundali()">🔮 माझी कुंडली पहा →</button>
-<div id="kRes" style="display:none">
-<div class="bigbox"><p id="kNameOut"></p><h2 id="kLagnaBig"></h2><p id="kInfo" style="font-size:12px"></p><div class="grid"><div style="background:#ffffff22;border-radius:10px;padding:10px"><small>🌙 चंद्र रास (स्वामी)</small><br><b id="kMoon" style="font-size:15px"></b><br><small id="kMoonSwami"></small></div><div style="background:#ffffff22;border-radius:10px;padding:10px"><small>⭐ नक्षत्र (स्वामी)</small><br><b id="kNak" style="font-size:15px"></b><br><small id="kNakSwami"></small></div></div></div>
-<div class="grid"><div class="mini"><small>⬆️ लग्न</small><b id="mLagna"></b><span id="mLagnaDeg"></span></div><div class="mini"><small>🌙 चंद्र</small><b id="mMoon"></b><span id="mMoonDeg"></span></div><div class="mini"><small>☀️ सूर्य</small><b id="mSun"></b><span id="mSunDeg"></span></div><div class="mini"><small>🪐 भाग्यांक</small><b id="mBhagya"></b><span>शुभ अंक</span></div></div>
-<table><tr><th>ग्रह</th><th>राशी (स्वामी)</th><th>अंश</th><th>नक्षत्र</th><th>भाव</th><th>कारकत्व</th></tr><tbody id="kBody"></tbody></table>
-<h3 style="margin-top:14px">🏠 12 भाव - नावासह</h3><div id="kHouses" class="grid"></div>
-<h3 style="margin-top:14px">✨ योग</h3><div id="kYogas"></div><p id="kYogaDetail" style="font-size:13px;margin-top:8px;line-height:1.6"></p>
-<h3 style="margin-top:14px">⚠️ दोष तपासणी</h3><div id="kDoshas"></div><p id="kDoshaDetail" style="font-size:13px;margin-top:8px;line-height:1.6"></p>
-<h3 style="margin-top:14px">💼 करिअर - 10वा भाव नियम</h3><div class="reading" id="kCareer"></div>
-<h3 style="margin-top:14px">💍 विवाह - 7वा भाव नियम</h3><div class="reading" id="kVivah"></div>
-<h3 style="margin-top:14px">🕰️ महादशा</h3><p id="kDashaT" style="font-weight:700"></p><div class="bar"><i id="kDashaBar" style="width:40%"></i></div><p id="kDasha" style="font-size:13px"></p>
-<div class="reading" id="kReading"></div>
-<button class="btn btn2" onclick="window.print()">🖨️ प्रिंट / PDF</button>
-<button class="btn" style="background:#25D366" onclick="shareWA()">📲 WhatsApp वर पाठवा</button>
-</div>
+<!-- 0 GRAHA BHAV FAL - 108 RULES -->
+<div class="card" id="c0" style="display:block">
+<h3>🔮 ग्रह-भाव फल - 108 नियम</h3>
+<p style="font-size:13px;color:#666">ग्रह निवडा + भाव निवडा = त्याचे अचूक फल मिळेल</p>
+<div class="row"><div><label>🪐 ग्रह निवडा</label><select id="selGraha" onchange="showRule()"><option>सूर्य</option><option>चंद्र</option><option>मंगळ</option><option>बुध</option><option>गुरु</option><option>शुक्र</option><option>शनि</option><option>राहू</option><option>केतू</option></select></div><div><label>🏠 भाव निवडा</label><select id="selBhav" onchange="showRule()"><option value="1">1 - लग्न</option><option value="2">2 - धन</option><option value="3">3 - पराक्रम</option><option value="4">4 - सुख</option><option value="5">5 - पुत्र</option><option value="6">6 - शत्रू</option><option value="7">7 - विवाह</option><option value="8">8 - आयुष्य</option><option value="9">9 - भाग्य</option><option value="10">10 - कर्म</option><option value="11">11 - लाभ</option><option value="12">12 - व्यय</option></select></div></div>
+<button class="btn" onclick="showRule()">🔮 फल पहा</button>
+<div id="ruleRes" class="result" style="display:none"><b id="ruleTitle" style="font-size:17px;color:#4a0072"></b><p id="ruleText" style="margin-top:6px"></p><p id="ruleKarak" style="margin-top:6px;font-size:12px;color:#888"></p></div>
+<h3 style="margin-top:16px">📜 सर्व 108 नियम - Search करा</h3>
+<label>🔍 शोधा (उदा. सूर्य, 10, करिअर)</label><input id="searchRule" oninput="filterRules()" placeholder="ग्रह किंवा भाव लिहा...">
+<div id="allRules"></div>
 </div>
 
-<!-- 2 MILAN -->
-<div class="card"><h3>💑 Gunmilan</h3><label>👨 वर</label><input id="mBoy" value="सुशांत"><label>वराची DOB</label><input type="date" id="mBoyDob" value="1990-01-01"><label>👩 वधू</label><input id="mGirl" value="प्रिया"><label>वधूची DOB</label><input type="date" id="mGirlDob" value="1992-05-10"><button class="btn" onclick="doMilan()">💑 गुणमिलन तपासा</button><div id="mRes" style="display:none"><div class="bigbox"><h2 id="mScore"></h2><p id="mVerdict"></p></div><table><tr><th>कूट</th><th>एकूण</th><th>मिळाले</th></tr><tbody id="mBody"></tbody></table><div class="reading" id="mRead"></div></div></div>
+<!-- 1 RASHI -->
+<div class="card" id="c1" style="display:none"><h3>♈ 12 राशी - स्वामी</h3><table><tr><th>रास</th><th>स्वामी</th><th>तत्त्व</th></tr><tbody id="rashiBody"></tbody></table></div>
 
-<!-- 3 DAINIK -->
-<div class="card"><h3>🔮 Dainik</h3><label>रास</label><select id="dRashi"><option>मेष</option><option>वृषभ</option><option>मिथुन</option><option>कर्क</option><option>सिंह</option><option>कन्या</option><option>तूळ</option><option>वृश्चिक</option><option>धनु</option><option>मकर</option><option>कुंभ</option><option>मीन</option></select><button class="btn" onclick="dainik()">🔮 भविष्य पहा</button><div id="dRes" style="display:none"><div class="bigbox"><h2 id="dTitle"></h2><p id="dDate"></p></div><div class="grid"><div class="mini">💰 पैसा<b id="dMoney"></b></div><div class="mini">❤️ प्रेम<b id="dLove"></b></div><div class="mini">💼 काम<b id="dWork"></b></div><div class="mini">🏥 आरोग्य<b id="dHealth"></b></div></div><div class="reading" id="dText"></div><p style="margin-top:8px"><b>स्वामी:</b> <span id="dSwami"></span> • <b>शुभ रंग:</b> <span id="dColor"></span> • <b>शुभ अंक:</b> <span id="dNum"></span></p></div></div>
+<!-- 2 GRAHA -->
+<div class="card" id="c2" style="display:none"><h3>🪐 9 ग्रह - कारकत्व</h3><table><tr><th>ग्रह</th><th>कारकत्व</th></tr><tbody id="grahaBody"></tbody></table></div>
 
-<!-- 4 PANCHANG -->
-<div class="card"><h3>📅 Panchang</h3><label>तारीख</label><input type="date" id="pDate" value="2026-11-29"><button class="btn" onclick="panchang()">📅 Panchang पहा</button><div id="pRes" style="display:none"><table><tr><td>वार</td><td id="pWar"></td></tr><tr><td>तिथी</td><td id="pTithi"></td></tr><tr><td>नक्षत्र</td><td id="pNak"></td></tr><tr><td>योग</td><td id="pYog"></td></tr><tr><td>करण</td><td id="pKaran"></td></tr><tr><td>सूर्योदय</td><td id="pSunRise"></td></tr><tr><td>सूर्यास्त</td><td id="pSunSet"></td></tr><tr><td>शुभ मुहूर्त</td><td id="pMuhurat"></td></tr><tr><td>राहू काळ</td><td id="pRahu"></td></tr></table></div></div>
+<!-- 3 BHAV -->
+<div class="card" id="c3" style="display:none"><h3>🏠 12 भाव - नाव</h3><table><tr><th>भाव</th><th>नाव</th><th>फल</th></tr><tbody id="bhavBody"></tbody></table></div>
 
-<!-- 5 SAPTAHIK -->
-<div class="card"><h3>📆 Saptahik / Masik</h3><label>रास</label><select id="sRashi"><option>मेष</option><option>वृषभ</option><option>मिथुन</option><option>कर्क</option><option>सिंह</option><option>कन्या</option><option>तूळ</option><option>वृश्चिक</option><option>धनु</option><option>मकर</option><option>कुंभ</option><option>मीन</option></select><label>कालावधी</label><select id="sPeriod"><option value="week">या आठवड्याचे</option><option value="month">या महिन्याचे</option></select><button class="btn" onclick="saptahik()">📆 भविष्य पहा</button><div id="sRes" style="display:none"><div class="bigbox"><h2 id="sTitle"></h2></div><div class="reading" id="sText"></div><p style="margin-top:8px"><b>उपाय:</b> <span id="sUpay"></span></p></div></div>
+<!-- 4 NAKSHATRA -->
+<div class="card" id="c4" style="display:none"><h3>⭐ 27 नक्षत्रे</h3><table><tr><th>#</th><th>नक्षत्र</th><th>स्वामी</th></tr><tbody id="nakBody"></tbody></table></div>
 
-<!-- 6 PRASHNA -->
-<div class="card"><h3>❓ Prashna</h3><label>प्रश्न</label><input id="qText" placeholder="उदा. नोकरी मिळेल का?"><label>1-108 अंक</label><input type="number" id="qNum" value="27"><button class="btn" onclick="prashna()">❓ उत्तर पहा</button><div id="qRes" style="display:none"><div class="bigbox"><h2 id="qAns"></h2><p id="qRashi"></p></div><div class="reading" id="qOut"></div></div></div>
+<!-- 5 YOG -->
+<div class="card" id="c5" style="display:none"><h3>✨ प्रमुख योग</h3><table><tr><th>योग</th><th>नियम</th></tr><tbody id="yogBody"></tbody></table></div>
 
-<!-- 7 ANK -->
-<div class="card"><h3>🔢 Ank Jyotish</h3><label>नाव (English)</label><input id="nName" value="Sushant Joshi"><label>DOB</label><input type="date" id="nDob" value="1990-01-01"><button class="btn" onclick="numerology()">🔢 अंक काढा</button><div id="nRes" style="display:none"><div class="grid"><div class="mini">मूलांक<b id="nMulank"></b></div><div class="mini">भाग्यांक<b id="nBhagya"></b></div><div class="mini">नामांक<b id="nNamank"></b></div><div class="mini">शुभ अंक<b id="nShubh"></b></div></div><div class="reading" id="nText"></div></div></div>
+<!-- 6 DOSH -->
+<div class="card" id="c6" style="display:none"><h3>⚠️ प्रमुख दोष</h3><table><tr><th>दोष</th><th>नियम</th></tr><tbody id="doshBody"></tbody></table></div>
 
-<!-- 8 GYAN KOSH -->
-<div class="card">
-<h3>📚 ज्योतिष ज्ञानकोश - Vedic Database</h3>
-<div><button class="subtab on" onclick="showGyan('rashi',this)">12 राशी</button><button class="subtab" onclick="showGyan('graha',this)">9 ग्रह</button><button class="subtab" onclick="showGyan('bhav',this)">12 भाव</button><button class="subtab" onclick="showGyan('nak',this)">27 नक्षत्रे</button><button class="subtab" onclick="showGyan('yog',this)">योग</button><button class="subtab" onclick="showGyan('dosh',this)">दोष</button><button class="subtab" onclick="showGyan('career',this)">करिअर नियम</button><button class="subtab" onclick="showGyan('vivah',this)">विवाह नियम</button></div>
-<div id="gyanBox" style="margin-top:12px"></div>
-</div>
+<!-- 7 CAREER + VIVAH -->
+<div class="card" id="c7" style="display:none"><h3>💼 करिअर नियम</h3><table><tr><th>नियम</th><th>फल</th></tr><tbody id="careerBody"></tbody></table><h3 style="margin-top:16px">💍 विवाह नियम</h3><table><tr><th>नियम</th><th>फल</th></tr><tbody id="vivahBody"></tbody></table></div>
 
-<div class="footer">योगानंद कुंडली • सतिश जोशी • 8530903377 • हरंगुळ<br>Vedic Database - 12 Rashi • 12 Bhav • 9 Graha • 27 Nakshatra • 20+ Yog • 10+ Dosh</div>
+<!-- 8 ALL 108 -->
+<div class="card" id="c8" style="display:none"><h3>📜 108 ग्रह-भाव नियम - पूर्ण यादी</h3><p style="font-size:12px;color:#666">9 ग्रह × 12 भाव = 108 नियम</p><div id="allRules2"></div></div>
+
+<div class="footer">योगानंद ज्योतिष ज्ञानकोश • सतिश जोशी • 8530903377<br>श्री राजा भर्तृहरी मंदिर, हरंगुळ</div>
 
 <script>
-// ===== VEDIC DATABASE - JSON सारखा Structure =====
-var DB = {
-  rashi: [
-    {name:"मेष", swami:"मंगळ", tatva:"अग्नी", gun:"चर"},
-    {name:"वृषभ", swami:"शुक्र", tatva:"पृथ्वी", gun:"स्थिर"},
-    {name:"मिथुन", swami:"बुध", tatva:"वायु", gun:"द्विस्वभाव"},
-    {name:"कर्क", swami:"चंद्र", tatva:"जल", gun:"चर"},
-    {name:"सिंह", swami:"सूर्य", tatva:"अग्नी", gun:"स्थिर"},
-    {name:"कन्या", swami:"बुध", tatva:"पृथ्वी", gun:"द्विस्वभाव"},
-    {name:"तूळ", swami:"शुक्र", tatva:"वायु", gun:"चर"},
-    {name:"वृश्चिक", swami:"मंगळ", tatva:"जल", gun:"स्थिर"},
-    {name:"धनु", swami:"गुरु", tatva:"अग्नी", gun:"द्विस्वभाव"},
-    {name:"मकर", swami:"शनि", tatva:"पृथ्वी", gun:"चर"},
-    {name:"कुंभ", swami:"शनि", tatva:"वायु", gun:"स्थिर"},
-    {name:"मीन", swami:"गुरु", tatva:"जल", gun:"द्विस्वभाव"}
-  ],
-  graha: [
-    {name:"सूर्य", karakatva:"आत्मा, वडील, सरकारी क्षेत्र, नेतृत्व"},
-    {name:"चंद्र", karakatva:"मन, आई, भावना"},
-    {name:"मंगळ", karakatva:"धैर्य, जमीन, सैन्य"},
-    {name:"बुध", karakatva:"बुद्धी, व्यवसाय, संवाद"},
-    {name:"गुरु", karakatva:"ज्ञान, धन, संतती"},
-    {name:"शुक्र", karakatva:"प्रेम, विवाह, ऐश्वर्य"},
-    {name:"शनि", karakatva:"कर्म, संघर्ष, न्याय"},
-    {name:"राहू", karakatva:"विदेशी संबंध, तंत्रज्ञान, अचानक लाभ"},
-    {name:"केतू", karakatva:"अध्यात्म, मोक्ष, संशोधन"}
-  ],
-  bhav: [
-    {no:1, name:"लग्न", fal:"शरीर, स्वभाव, व्यक्तिमत्व"},
-    {no:2, name:"धन", fal:"पैसा, कुटुंब, वाणी"},
-    {no:3, name:"पराक्रम", fal:"धैर्य, भावंडे, प्रयत्न"},
-    {no:4, name:"सुख", fal:"आई, घर, वाहन, सुख"},
-    {no:5, name:"पुत्र", fal:"संतती, शिक्षण, प्रेम"},
-    {no:6, name:"शत्रू", fal:"शत्रू, रोग, कर्ज"},
-    {no:7, name:"विवाह", fal:"जोडीदार, व्यवसाय भागीदारी"},
-    {no:8, name:"आयुष्य", fal:"आयुष्य, अचानक घटना"},
-    {no:9, name:"भाग्य", fal:"भाग्य, धर्म, वडील"},
-    {no:10, name:"कर्म", fal:"करिअर, नोकरी, मान-सन्मान"},
-    {no:11, name:"लाभ", fal:"लाभ, मित्र, इच्छा पूर्ती"},
-    {no:12, name:"व्यय", fal:"खर्च, विदेश, मोक्ष"}
-  ],
-  nakshatra: [
-    {name:"अश्विनी", swami:"केतू"},{name:"भरणी", swami:"शुक्र"},{name:"कृत्तिका", swami:"सूर्य"},{name:"रोहिणी", swami:"चंद्र"},{name:"मृगशिरा", swami:"मंगळ"},{name:"आर्द्रा", swami:"राहू"},{name:"पुनर्वसू", swami:"गुरु"},{name:"पुष्य", swami:"शनि"},{name:"आश्लेषा", swami:"बुध"},{name:"मघा", swami:"केतू"},{name:"पूर्वा फाल्गुनी", swami:"शुक्र"},{name:"उत्तरा फाल्गुनी", swami:"सूर्य"},{name:"हस्त", swami:"चंद्र"},{name:"चित्रा", swami:"मंगळ"},{name:"स्वाती", swami:"राहू"},{name:"विशाखा", swami:"गुरु"},{name:"अनुराधा", swami:"शनि"},{name:"ज्येष्ठा", swami:"बुध"},{name:"मूल", swami:"केतू"},{name:"पूर्वाषाढा", swami:"शुक्र"},{name:"उत्तराषाढा", swami:"सूर्य"},{name:"श्रवण", swami:"चंद्र"},{name:"धनिष्ठा", swami:"मंगळ"},{name:"शतभिषा", swami:"राहू"},{name:"पूर्वाभाद्रपदा", swami:"गुरु"},{name:"उत्तराभाद्रपदा", swami:"शनि"},{name:"रेवती", swami:"बुध"}
-  ],
-  yog: [
-    {name:"राजयोग", rule:"लग्नेश + भाग्येश युती / 10व्या भावात शुभ ग्रह"},
-    {name:"धनयोग", rule:"2रा + 11वा भावेश युती, गुरु शुभ"},
-    {name:"गजकेसरी योग", rule:"गुरु चंद्रापासून 1,4,7,10 मध्ये"},
-    {name:"बुधादित्य योग", rule:"सूर्य + बुध एकत्र"},
-    {name:"चंद्रमंगळ योग", rule:"चंद्र + मंगळ एकत्र - धनयोग"},
-    {name:"लक्ष्मी योग", rule:"शुक्र लग्नात / स्वराशीत"},
-    {name:"विपरीत राजयोग", rule:"6,8,12 भावेश 6,8,12 मध्ये"},
-    {name:"नीचभंग राजयोग", rule:"नीच ग्रहाचा स्वामी केंद्रात"},
-    {name:"पंचमहापुरुष योग", rule:"मंगळ/बुध/गुरु/शुक्र/शनि स्वराशीत केंद्रात - रुचक, भद्र, हंस, मालव्य, शश"},
-    {name:"अमला योग", rule:"लग्नापासून 10व्यात शुभ ग्रह"}
-  ],
-  dosh: [
-    {name:"मंगळ दोष", rule:"मंगळ 1,2,4,7,8,12 मध्ये"},
-    {name:"कालसर्प दोष", rule:"सर्व ग्रह राहू-केतू मध्ये"},
-    {name:"पितृ दोष", rule:"सूर्य + राहू / शनि 9व्या भावात"},
-    {name:"गुरु चांडाळ दोष", rule:"गुरु + राहू एकत्र"},
-    {name:"शनि दोष / साडेसाती", rule:"शनि चंद्रापासून 12,1,2 मध्ये"},
-    {name:"नाडी दोष", rule:"वर-वधू एकच नाडी"}
-  ],
-  career: [
-    {rule:"10वा भाव + सूर्य", fal:"सरकारी नोकरी, प्रशासन"},
-    {rule:"10वा भाव + बुध", fal:"IT / व्यवसाय / संवाद"},
-    {rule:"10वा भाव + मंगळ", fal:"इंजिनिअरिंग, सैन्य, पोलीस"},
-    {rule:"10वा भाव + शनि", fal:"प्रशासन / व्यवस्थापन"},
-    {rule:"10वा भाव + गुरु", fal:"शिक्षक / सल्लागार / धर्म"},
-    {rule:"10वा भाव + शुक्र", fal:"कला, फिल्म, फॅशन, सौंदर्य"},
-    {rule:"10वा भाव + चंद्र", fal:"जनसंपर्क, प्रवास, हॉटेल"},
-    {rule:"10वा भाव + राहू", fal:"तंत्रज्ञान, विदेश, संशोधन"}
-  ],
-  vivah: [
-    {rule:"7वा भाव मजबूत", fal:"चांगले वैवाहिक जीवन"},
-    {rule:"शुक्र मजबूत", fal:"सुखी संबंध, प्रेमळ जोडीदार"},
-    {rule:"मंगळ दोष", fal:"विवाहात विलंब / मतभेद"},
-    {rule:"राहू 7व्या भावात", fal:"आंतरजातीय विवाहाची शक्यता"},
-    {rule:"शनि 7व्या भावात", fal:"उशिरा विवाह, पण टिकाऊ"},
-    {rule:"गुरु 7व्या भावात", fal:"ज्ञानी, सुसंस्कृत जोडीदार"}
-  ]
+// ===== TUMCHE 108 RULES - JASE DILE TASECH =====
+const RULES = {
+  "Surya_1": "नेतृत्व, आत्मविश्वास, समाजात मान",
+  "Surya_2": "धनलाभ, कुटुंबात प्रतिष्ठा",
+  "Surya_3": "धैर्य, पराक्रम, यश",
+  "Surya_4": "मालमत्ता, वाहन सुख",
+  "Surya_5": "उच्च शिक्षण, बुद्धिमत्ता",
+  "Surya_6": "शत्रूंवर विजय",
+  "Surya_7": "जोडीदार प्रभावशाली",
+  "Surya_8": "अचानक बदल",
+  "Surya_9": "भाग्यवृद्धी, धर्म",
+  "Surya_10": "करिअर यश, सरकारी लाभ",
+  "Surya_11": "उत्पन्न वाढ",
+  "Surya_12": "परदेश योग, खर्च",
+  "Chandra_1": "आकर्षक व्यक्तिमत्व, संवेदनशीलता",
+  "Chandra_2": "गोड वाणी, आर्थिक स्थिरता",
+  "Chandra_3": "कला, संवाद कौशल्य",
+  "Chandra_4": "घरसुख, मातृसुख",
+  "Chandra_5": "प्रेम, संततीसुख",
+  "Chandra_6": "भावनिक तणाव",
+  "Chandra_7": "प्रेमळ जोडीदार",
+  "Chandra_8": "मानसिक चढउतार",
+  "Chandra_9": "आध्यात्मिक प्रवृत्ती",
+  "Chandra_10": "लोकप्रियता, करिअर वाढ",
+  "Chandra_11": "मित्रांचा लाभ",
+  "Chandra_12": "कल्पनाशक्ती, परदेश",
+  "Mangal_1": "धाडसी स्वभाव",
+  "Mangal_2": "कष्टाने धनप्राप्ती",
+  "Mangal_3": "साहसी वृत्ती",
+  "Mangal_4": "जमीन, वाहन",
+  "Mangal_5": "स्पर्धात्मक बुद्धी",
+  "Mangal_6": "शत्रूंवर मात",
+  "Mangal_7": "विवाहात मतभेद",
+  "Mangal_8": "अपघाताची काळजी",
+  "Mangal_9": "भाग्यात विलंब",
+  "Mangal_10": "इंजिनिअरिंग, तांत्रिक करिअर",
+  "Mangal_11": "जलद आर्थिक लाभ",
+  "Mangal_12": "खर्च वाढ",
+  "Budh_1": "हुशार व्यक्तिमत्व",
+  "Budh_2": "व्यावसायिक यश",
+  "Budh_3": "संवाद कौशल्य",
+  "Budh_4": "शिक्षणात प्रगती",
+  "Budh_5": "बुद्धिमत्ता वाढ",
+  "Budh_6": "विश्लेषण क्षमता",
+  "Budh_7": "व्यवसाय भागीदारीत लाभ",
+  "Budh_8": "गुप्त ज्ञान",
+  "Budh_9": "उच्च शिक्षण",
+  "Budh_10": "IT, बँकिंग, व्यवसाय",
+  "Budh_11": "नेटवर्किंग लाभ",
+  "Budh_12": "परदेशातील व्यवसाय",
+  "Guru_1": "ज्ञानी व्यक्तिमत्व",
+  "Guru_2": "मोठा धनयोग",
+  "Guru_3": "सद्गुणी स्वभाव",
+  "Guru_4": "घर व वाहन सुख",
+  "Guru_5": "संतती व शिक्षण",
+  "Guru_6": "सेवा वृत्ती",
+  "Guru_7": "वैवाहिक सौख्य",
+  "Guru_8": "गूढशास्त्र ज्ञान",
+  "Guru_9": "महाभाग्य",
+  "Guru_10": "शिक्षक, सल्लागार",
+  "Guru_11": "आर्थिक लाभ",
+  "Guru_12": "आध्यात्मिक प्रगती",
+  "Shukra_1": "आकर्षक व्यक्तिमत्व",
+  "Shukra_2": "ऐश्वर्य",
+  "Shukra_3": "कला क्षेत्रात यश",
+  "Shukra_4": "आलिशान जीवन",
+  "Shukra_5": "प्रेमसंबंध यशस्वी",
+  "Shukra_6": "सुखात अडथळे",
+  "Shukra_7": "वैवाहिक सुख",
+  "Shukra_8": "गुप्त आकर्षण",
+  "Shukra_9": "भाग्यवान जीवन",
+  "Shukra_10": "फॅशन, मनोरंजन क्षेत्र",
+  "Shukra_11": "धन लाभ",
+  "Shukra_12": "विलासी खर्च",
+  "Shani_1": "शिस्तबद्ध स्वभाव",
+  "Shani_2": "हळूहळू धन संचय",
+  "Shani_3": "कठोर परिश्रम",
+  "Shani_4": "उशिरा मालमत्ता",
+  "Shani_5": "शिक्षणात विलंब",
+  "Shani_6": "शत्रूंवर विजय",
+  "Shani_7": "उशिरा विवाह",
+  "Shani_8": "दीर्घायुष्य",
+  "Shani_9": "भाग्य उशिरा",
+  "Shani_10": "व्यवस्थापन, प्रशासन",
+  "Shani_11": "स्थिर उत्पन्न",
+  "Shani_12": "एकांतप्रिय स्वभाव",
+  "Rahu_1": "असामान्य व्यक्तिमत्व",
+  "Rahu_2": "अचानक धनलाभ",
+  "Rahu_3": "तंत्रज्ञान क्षेत्र",
+  "Rahu_4": "स्थिरतेचा अभाव",
+  "Rahu_5": "नवीन कल्पना",
+  "Rahu_6": "स्पर्धेत यश",
+  "Rahu_7": "आंतरजातीय विवाह योग",
+  "Rahu_8": "रहस्यमय घटना",
+  "Rahu_9": "परदेशी भाग्य",
+  "Rahu_10": "राजकारण, तंत्रज्ञान",
+  "Rahu_11": "मोठे आर्थिक लाभ",
+  "Rahu_12": "विदेश प्रवास",
+  "Ketu_1": "आध्यात्मिक प्रवृत्ती",
+  "Ketu_2": "धनाबद्दल अलिप्तता",
+  "Ketu_3": "धाडसी निर्णय",
+  "Ketu_4": "घरापासून दूर",
+  "Ketu_5": "गूढ ज्ञान",
+  "Ketu_6": "आजारांवर विजय",
+  "Ketu_7": "नात्यांमध्ये अंतर",
+  "Ketu_8": "मोक्षमार्ग",
+  "Ketu_9": "धार्मिक प्रवृत्ती",
+  "Ketu_10": "सेवा व अध्यात्म",
+  "Ketu_11": "अनपेक्षित लाभ",
+  "Ketu_12": "मोक्ष, ध्यान, अध्यात्म"
 };
-var RASHI=DB.rashi.map(function(r){return r.name;});
-var NAK=DB.nakshatra.map(function(n){return n.name;});
-var LORDS=["केतू","शुक्र","सूर्य","चंद्र","मंगळ","राहू","गुरु","शनि","बुध"];
-var YEARS=[7,20,6,10,7,18,16,19,17];
-var COLORS=["लाल","पांढरा","हिरवा","पिवळा","निळा","गुलाबी","केशरी","जांभळा"];
-function showTab(i,el){var cs=document.querySelectorAll('.card');for(var k=0;k<cs.length;k++)cs[k].classList.toggle('on',k===i);var ts=document.querySelectorAll('.tab');for(var t=0;t<ts.length;t++)ts[t].classList.remove('on');el.classList.add('on');window.scrollTo(0,0);if(i===7)showGyan('rashi',document.querySelectorAll('.subtab')[0]);}
-function showGyan(type,el){var subs=document.querySelectorAll('.subtab');for(var i=0;i<subs.length;i++)subs[i].classList.remove('on');if(el)el.classList.add('on');var h="";if(type==='rashi'){h="<table><tr><th>रास</th><th>स्वामी</th><th>तत्त्व</th><th>गुण</th></tr>";DB.rashi.forEach(function(r){h+="<tr><td><b>"+r.name+"</b></td><td>"+r.swami+"</td><td>"+r.tatva+"</td><td>"+r.gun+"</td></tr>";});h+="</table>";}else if(type==='graha'){h="<table><tr><th>ग्रह</th><th>कारकत्व</th></tr>";DB.graha.forEach(function(g){h+="<tr><td><b>"+g.name+"</b></td><td style='text-align:left'>"+g.karakatva+"</td></tr>";});h+="</table>";}else if(type==='bhav'){h="<table><tr><th>भाव</th><th>नाव</th><th>फल</th></tr>";DB.bhav.forEach(function(b){h+="<tr><td>"+b.no+"</td><td><b>"+b.name+"</b></td><td style='text-align:left'>"+b.fal+"</td></tr>";});h+="</table>";}else if(type==='nak'){h="<table><tr><th>#</th><th>नक्षत्र</th><th>स्वामी</th></tr>";DB.nakshatra.forEach(function(n,idx){h+="<tr><td>"+(idx+1)+"</td><td><b>"+n.name+"</b></td><td>"+n.swami+"</td></tr>";});h+="</table>";}else if(type==='yog'){h="<table><tr><th>योग</th><th>नियम</th></tr>";DB.yog.forEach(function(y){h+="<tr><td><b>"+y.name+"</b></td><td style='text-align:left'>"+y.rule+"</td></tr>";});h+="</table>";}else if(type==='dosh'){h="<table><tr><th>दोष</th><th>नियम</th></tr>";DB.dosh.forEach(function(d){h+="<tr><td><b>"+d.name+"</b></td><td style='text-align:left'>"+d.rule+"</td></tr>";});h+="</table>";}else if(type==='career'){h="<table><tr><th>नियम</th><th>फल</th></tr>";DB.career.forEach(function(c){h+="<tr><td><b>"+c.rule+"</b></td><td style='text-align:left'>"+c.fal+"</td></tr>";});h+="</table>";}else if(type==='vivah'){h="<table><tr><th>नियम</th><th>फल</th></tr>";DB.vivah.forEach(function(v){h+="<tr><td><b>"+v.rule+"</b></td><td style='text-align:left'>"+v.fal+"</td></tr>";});h+="</table>";}document.getElementById('gyanBox').innerHTML=h;}
-function setCity(){var v=document.getElementById('kPlace').value.split("|");document.getElementById('kLat').value=v[0];document.getElementById('kLon').value=v[1];}
-function getPlanetDeg(idx,jd){var T=(jd-2451545.0)/36525;var L=0;if(idx==0)L=280.46646+36000.76983*T;else if(idx==1)L=218.3165+481267.8813*T;else if(idx==2)L=355.45332+689050*T;else if(idx==3)L=252.25084+149472.6746*T;else if(idx==4)L=34.35151+109256*T;else if(idx==5)L=181.97973+58517.815*T;else if(idx==6)L=50.07744+12230*T;return ((L%360)+360)%360;}
-function getBhav(planetRashi,lagnaRashi){return ((planetRashi-lagnaRashi+12)%12)+1;}
-function makeKundali(){
-  var name=document.getElementById('kName').value||"जातक";var dob=document.getElementById('kDob').value;var tob=document.getElementById('kTob').value||"10:30";
-  if(!dob){alert("जन्म तारीख निवडा");return;}
-  var lat=parseFloat(document.getElementById('kLat').value)||22.79;var lon=parseFloat(document.getElementById('kLon').value)||86.18;
-  var place=document.getElementById('kPlace').options[document.getElementById('kPlace').selectedIndex].text;
-  var dt=new Date(dob+"T"+tob+":00");var year=dt.getFullYear();var ayanamsa=23.85+(year-2026)*0.0139;
-  var utcHour=dt.getHours()+dt.getMinutes()/60-5.5;var Y=dt.getFullYear(),M=dt.getMonth()+1,D=dt.getDate();if(M<=2){Y--;M+=12;}var A=Math.floor(Y/100),B=2-A+Math.floor(A/4);var jd=Math.floor(365.25*(Y+4716))+Math.floor(30.6001*(M+1))+D+B-1524.5+utcHour/24;
-  var names=["सूर्य","चंद्र","मंगळ","बुध","गुरु","शुक्र","शनि"];var emojis=["☀️","🌙","🔴","🟢","🟡","⚪","🔵"];
-  var pos=[];var rows="";
-  for(var i=0;i<7;i++){var sid=(getPlanetDeg(i,jd)-ayanamsa+360)%360;var ri=Math.floor(sid/30);var ni=Math.floor(sid/(360/27));var deg=sid%30;var bhav=0;pos.push({name:names[i],deg:sid,rashi:ri,nak:ni,bhav:bhav});}
-  var gmst=(18.697374558+24.06570982441908*(jd-2451545.0))%24;if(gmst<0)gmst+=24;var lst=(gmst+lon/15+24)%24;var lagnaSid=((lst*15+90)-ayanamsa+360)%360;var lagnaRashi=Math.floor(lagnaSid/30);
-  for(var j=0;j<pos.length;j++){pos[j].bhav=getBhav(pos[j].rashi,lagnaRashi);rows+="<tr><td>"+emojis[j]+" "+pos[j].name+"</td><td>"+RASHI[pos[j].rashi]+" ("+DB.rashi[pos[j].rashi].swami+")</td><td>"+(pos[j].deg%30).toFixed(1)+"°</td><td>"+NAK[pos[j].nak]+"</td><td>"+pos[j].bhav+" - "+DB.bhav[pos[j].bhav-1].name+"</td><td style='text-align:left;font-size:11px'>"+DB.graha[j].karakatva+"</td></tr>";}
-  var rahuDeg=(180+(year%12)*30+dt.getDate())%360;var rahuSid=(rahuDeg-ayanamsa+360)%360;var ketuSid=(rahuSid+180)%360;var rahuRashi=Math.floor(rahuSid/30);var ketuRashi=Math.floor(ketuSid/30);var rahuBhav=getBhav(rahuRashi,lagnaRashi);var ketuBhav=getBhav(ketuRashi,lagnaRashi);
-  rows+="<tr><td>🐍 राहू</td><td>"+RASHI[rahuRashi]+" ("+DB.rashi[rahuRashi].swami+")</td><td>"+(rahuSid%30).toFixed(1)+"°</td><td>"+NAK[Math.floor(rahuSid/(360/27))]+"</td><td>"+rahuBhav+" - "+DB.bhav[rahuBhav-1].name+"</td><td style='text-align:left;font-size:11px'>"+DB.graha[7].karakatva+"</td></tr>";
-  rows+="<tr><td>🐍 केतू</td><td>"+RASHI[ketuRashi]+" ("+DB.rashi[ketuRashi].swami+")</td><td>"+(ketuSid%30).toFixed(1)+"°</td><td>"+NAK[Math.floor(ketuSid/(360/27))]+"</td><td>"+ketuBhav+" - "+DB.bhav[ketuBhav-1].name+"</td><td style='text-align:left;font-size:11px'>"+DB.graha[8].karakatva+"</td></tr>";
-  var moon=pos[1];var moonNak=moon.nak;var lordIdx=moonNak%9;var elapsed=(moon.deg%(360/27))/(360/27);var rem=YEARS[lordIdx]*(1-elapsed);
-  var bhagya=(dt.getDate()+dt.getMonth()+1+year)%9;if(bhagya==0)bhagya=9;
-  // YOG DETECTION - Real Rules
-  var yogas=[];var yogaDetail=[];
-  if(pos[4].bhav===1||pos[4].bhav===4||pos[4].bhav===7||pos[4].bhav===10){ if(Math.abs(pos[4].deg-moon.deg)<60){yogas.push("✨ गजकेसरी योग"); yogaDetail.push("गुरु चंद्रापासून केंद्रात - गजकेसरी योग");} }
-  if(pos[0].bhav===pos[3].bhav){yogas.push("☀️ बुधादित्य योग"); yogaDetail.push("सूर्य + बुध एकत्र - बुधादित्य योग - बुद्धी, नोकरीत यश");}
-  if(pos[1].bhav===pos[2].bhav){yogas.push("🌙 चंद्रमंगळ योग"); yogaDetail.push("चंद्र + मंगळ एकत्र - धनयोग");}
-  if(pos[5].bhav===1){yogas.push("💰 लक्ष्मी योग"); yogaDetail.push("शुक्र लग्नात - लक्ष्मी योग");}
-  if(pos[0].bhav===10){yogas.push("👑 राजयोग"); yogaDetail.push("सूर्य 10व्या भावात - राजयोग - सरकारी नोकरी / मान");}
-  if(pos[4].bhav===10||pos[5].bhav===10){yogas.push("💰 धनयोग"); yogaDetail.push("गुरु/शुक्र 10व्यात - धनयोग");}
-  if(yogas.length==0){yogas.push("🌟 शुभ योग"); yogaDetail.push("गुरु कृपेने प्रगती होईल.");}
-  // DOSH DETECTION - Real Rules
-  var doshas=[];var doshDetail=[];
-  var mangalBhav=pos[2].bhav; if([1,2,4,7,8,12].indexOf(mangalBhav)!==-1){doshas.push("⚠️ मंगळ दोष"); doshDetail.push("मंगळ "+mangalBhav+"व्या भावात ("+DB.bhav[mangalBhav-1].name+") - विवाहात विलंब / मतभेद शक्य. उपाय: दर मंगळवारी हनुमान चालिसा.");}
-  if(pos[4].bhav===pos[7].bhav || (Math.abs(pos[4].deg-rahuSid)<10)){doshas.push("⚠️ गुरु चांडाळ दोष"); doshDetail.push("गुरु + राहू जवळ - गुरु चांडाळ दोष. उपाय: गुरुवार उपवास, पिवळे दान.");}
-  if(pos[0].bhav===9 && (Math.abs(pos[0].deg-rahuSid)<15)){doshas.push("⚠️ पितृ दोष"); doshDetail.push("सूर्य + राहू 9व्या भावात - पितृ दोष. उपाय: पितृ तर्पण, दान.");}
-  if(doshas.length==0){doshas.push("✅ कोणताही मोठा दोष नाही"); doshDetail.push("कालसर्प, मंगळ, पितृ दोष आढळला नाही. कुंडली शुभ आहे.");}
-  // CAREER - 10th Bhav Rule
-  var careerPlanet=""; var careerText="";
-  var tenthPlanets=pos.filter(function(p){return p.bhav===10;});
-  if(tenthPlanets.length>0){var cp=tenthPlanets[0]; careerPlanet=cp.name; var found=DB.career.find(function(c){return c.rule.indexOf(cp.name)!==-1;}); careerText=found?found.fal:"10व्या भावात "+cp.name+" - "+DB.graha.find(function(g){return g.name===cp.name;}).karakatva+" क्षेत्रात यश";} else {careerText="10व्या भावात ग्रह नाही. 10व्या भावाचा स्वामी "+DB.rashi[(lagnaRashi+9)%12].swami+" आहे. त्यानुसार - "+DB.career.find(function(c){return c.rule.indexOf(DB.rashi[(lagnaRashi+9)%12].swami)!==-1;})?.fal || "कर्म भाव मजबूत आहे.";}
-  var careerFull="10वा भाव (कर्म) : रास "+RASHI[(lagnaRashi+9)%12]+" (स्वामी "+DB.rashi[(lagnaRashi+9)%12].swami+") | 10व्यात ग्रह: "+(tenthPlanets.length? tenthPlanets.map(function(p){return p.name;}).join(", "):"कोणी नाही")+" | निष्कर्ष: "+careerText;
-  // VIVAH - 7th Bhav Rule
-  var seventhPlanets=pos.filter(function(p){return p.bhav===7;});
-  var vivahText="7वा भाव (विवाह) : रास "+RASHI[(lagnaRashi+6)%12]+" (स्वामी "+DB.rashi[(lagnaRashi+6)%12].swami+") | 7व्यात ग्रह: "+(seventhPlanets.length? seventhPlanets.map(function(p){return p.name;}).join(", "):"कोणी नाही")+" | ";
-  if(pos[5].bhav===7) vivahText+="शुक्र 7व्यात - सुखी संबंध, प्रेमळ जोडीदार.";
-  else if(rahuBhav===7) vivahText+="राहू 7व्या भावात - आंतरजातीय विवाहाची शक्यता.";
-  else if(pos[6].bhav===7) vivahText+="शनि 7व्यात - उशिरा विवाह, पण टिकाऊ.";
-  else vivahText+="7वा भाव मजबूत - चांगले वैवाहिक जीवन. मंगळ दोष असेल तर विलंब शक्य.";
-  var houses=""; for(var h=0;h<12;h++){var hr=(lagnaRashi+h)%12; houses+='<div class="mini"><small>भाव '+(h+1)+' - '+DB.bhav[h].name+'</small><b>'+RASHI[hr]+'</b><span>स्वामी: '+DB.rashi[hr].swami+' • '+DB.bhav[h].fal+'</span></div>';}
-  document.getElementById('kRes').style.display='block';
-  document.getElementById('kNameOut').innerText=name+" यांची कुंडली";
-  document.getElementById('kLagnaBig').innerText="⬆️ लग्न : "+RASHI[lagnaRashi]+" (स्वामी "+DB.rashi[lagnaRashi].swami+")";
-  document.getElementById('kInfo').innerText="जन्म: "+dob+" • वेळ: "+tob+" • "+place+" • अयनांश: "+ayanamsa.toFixed(2)+"°";
-  document.getElementById('kMoon').innerText=RASHI[moon.rashi]; document.getElementById('kMoonSwami').innerText="स्वामी: "+DB.rashi[moon.rashi].swami;
-  document.getElementById('kNak').innerText=NAK[moonNak]; document.getElementById('kNakSwami').innerText="स्वामी: "+DB.nakshatra[moonNak].swami+" • महादशा: "+LORDS[lordIdx];
-  document.getElementById('kBody').innerHTML=rows;
-  document.getElementById('mLagna').innerText=RASHI[lagnaRashi]; document.getElementById('mLagnaDeg').innerText=(lagnaSid%30).toFixed(1)+"° • "+DB.rashi[lagnaRashi].swami;
-  document.getElementById('mMoon').innerText=RASHI[moon.rashi]; document.getElementById('mMoonDeg').innerText=(moon.deg%30).toFixed(1)+"°";
-  document.getElementById('mSun').innerText=RASHI[pos[0].rashi]; document.getElementById('mSunDeg').innerText=(pos[0].deg%30).toFixed(1)+"°";
-  document.getElementById('mBhagya').innerText=bhagya;
-  document.getElementById('kHouses').innerHTML=houses;
-  document.getElementById('kYogas').innerHTML=yogas.map(function(y){return '<span class="yoga-tag">'+y+'</span>';}).join("");
-  document.getElementById('kYogaDetail').innerText=yogaDetail.join(" | ");
-  document.getElementById('kDoshas').innerHTML=doshas.map(function(d){return '<span class="'+(d.indexOf('✅')!==-1?'yoga-tag':'dosha-tag')+'">'+d+'</span>';}).join("");
-  document.getElementById('kDoshaDetail').innerText=doshDetail.join(" | ");
-  document.getElementById('kCareer').innerText=careerFull;
-  document.getElementById('kVivah').innerText=vivahText;
-  document.getElementById('kDashaT').innerText=LORDS[lordIdx]+" महादशा चालू आहे";
-  document.getElementById('kDashaBar').style.width=Math.round(elapsed*100)+"%";
-  document.getElementById('kDasha').innerText=LORDS[lordIdx]+" महादशा - एकूण "+YEARS[lordIdx]+" वर्षे. उरलेली: "+rem.toFixed(1)+" वर्षे.";
-  document.getElementById('kReading').innerText=name+" यांची चंद्र रास "+RASHI[moon.rashi]+" (स्वामी "+DB.rashi[moon.rashi].swami+") असून नक्षत्र "+NAK[moonNak]+" (स्वामी "+DB.nakshatra[moonNak].swami+") आहे. लग्न "+RASHI[lagnaRashi]+" आहे. भाग्यांक "+bhagya+" शुभ आहे. "+careerText+" - सतिश जोशी, हरंगुळ";
-  document.getElementById('kRes').scrollIntoView({behavior:'smooth'});
+
+// ===== DATABASE =====
+var RASHI_DATA=[
+  {n:"मेष",s:"मंगळ",t:"अग्नी"},{n:"वृषभ",s:"शुक्र",t:"पृथ्वी"},{n:"मिथुन",s:"बुध",t:"वायु"},{n:"कर्क",s:"चंद्र",t:"जल"},{n:"सिंह",s:"सूर्य",t:"अग्नी"},{n:"कन्या",s:"बुध",t:"पृथ्वी"},{n:"तूळ",s:"शुक्र",t:"वायु"},{n:"वृश्चिक",s:"मंगळ",t:"जल"},{n:"धनु",s:"गुरु",t:"अग्नी"},{n:"मकर",s:"शनि",t:"पृथ्वी"},{n:"कुंभ",s:"शनि",t:"वायु"},{n:"मीन",s:"गुरु",t:"जल"}
+];
+var GRAHA_DATA=[
+  {n:"सूर्य",k:"आत्मा, वडील, सरकारी क्षेत्र, नेतृत्व"},
+  {n:"चंद्र",k:"मन, आई, भावना"},
+  {n:"मंगळ",k:"धैर्य, जमीन, सैन्य"},
+  {n:"बुध",k:"बुद्धी, व्यवसाय, संवाद"},
+  {n:"गुरु",k:"ज्ञान, धन, संतती"},
+  {n:"शुक्र",k:"प्रेम, विवाह, ऐश्वर्य"},
+  {n:"शनि",k:"कर्म, संघर्ष, न्याय"},
+  {n:"राहू",k:"विदेशी संबंध, तंत्रज्ञान, अचानक लाभ"},
+  {n:"केतू",k:"अध्यात्म, मोक्ष, संशोधन"}
+];
+var BHAV_DATA=[
+  {no:1,n:"लग्न",f:"शरीर, स्वभाव"},{no:2,n:"धन",f:"पैसा, कुटुंब"},{no:3,n:"पराक्रम",f:"धैर्य, भावंडे"},{no:4,n:"सुख",f:"आई, घर, वाहन"},{no:5,n:"पुत्र",f:"संतती, शिक्षण"},{no:6,n:"शत्रू",f:"शत्रू, रोग, कर्ज"},{no:7,n:"विवाह",f:"जोडीदार"},{no:8,n:"आयुष्य",f:"आयुष्य, अचानक घटना"},{no:9,n:"भाग्य",f:"भाग्य, धर्म"},{no:10,n:"कर्म",f:"करिअर, नोकरी"},{no:11,n:"लाभ",f:"लाभ, मित्र"},{no:12,n:"व्यय",f:"खर्च, विदेश, मोक्ष"}
+];
+var NAK_DATA=[
+  {n:"अश्विनी",s:"केतू"},{n:"भरणी",s:"शुक्र"},{n:"कृत्तिका",s:"सूर्य"},{n:"रोहिणी",s:"चंद्र"},{n:"मृगशिरा",s:"मंगळ"},{n:"आर्द्रा",s:"राहू"},{n:"पुनर्वसू",s:"गुरु"},{n:"पुष्य",s:"शनि"},{n:"आश्लेषा",s:"बुध"},{n:"मघा",s:"केतू"},{n:"पूर्वा फाल्गुनी",s:"शुक्र"},{n:"उत्तरा फाल्गुनी",s:"सूर्य"},{n:"हस्त",s:"चंद्र"},{n:"चित्रा",s:"मंगळ"},{n:"स्वाती",s:"राहू"},{n:"विशाखा",s:"गुरु"},{n:"अनुराधा",s:"शनि"},{n:"ज्येष्ठा",s:"बुध"},{n:"मूल",s:"केतू"},{n:"पूर्वाषाढा",s:"शुक्र"},{n:"उत्तराषाढा",s:"सूर्य"},{n:"श्रवण",s:"चंद्र"},{n:"धनिष्ठा",s:"मंगळ"},{n:"शतभिषा",s:"राहू"},{n:"पूर्वाभाद्रपदा",s:"गुरु"},{n:"उत्तराभाद्रपदा",s:"शनि"},{n:"रेवती",s:"बुध"}
+];
+var YOG_DATA=[
+  {n:"राजयोग",r:"लग्नेश + भाग्येश युती / 10व्यात शुभ ग्रह"},
+  {n:"धनयोग",r:"2रा + 11वा भावेश युती"},
+  {n:"गजकेसरी योग",r:"गुरु चंद्रापासून 1,4,7,10 मध्ये"},
+  {n:"बुधादित्य योग",r:"सूर्य + बुध एकत्र"},
+  {n:"चंद्रमंगळ योग",r:"चंद्र + मंगळ एकत्र"},
+  {n:"लक्ष्मी योग",r:"शुक्र लग्नात / स्वराशीत"},
+  {n:"विपरीत राजयोग",r:"6,8,12 भावेश 6,8,12 मध्ये"},
+  {n:"नीचभंग राजयोग",r:"नीच ग्रहाचा स्वामी केंद्रात"},
+  {n:"पंचमहापुरुष योग",r:"मंगळ/बुध/गुरु/शुक्र/शनि स्वराशीत केंद्रात"},
+  {n:"अमला योग",r:"लग्नापासून 10व्यात शुभ ग्रह"}
+];
+var DOSH_DATA=[
+  {n:"मंगळ दोष",r:"मंगळ 1,2,4,7,8,12 मध्ये"},
+  {n:"कालसर्प दोष",r:"सर्व ग्रह राहू-केतू मध्ये"},
+  {n:"पितृ दोष",r:"सूर्य + राहू / शनि 9व्यात"},
+  {n:"गुरु चांडाळ दोष",r:"गुरु + राहू एकत्र"},
+  {n:"शनि दोष",r:"शनि चंद्रापासून 12,1,2 मध्ये"},
+  {n:"नाडी दोष",r:"वर-वधू एकच नाडी"}
+];
+var CAREER_DATA=[
+  {r:"10वा भाव + सूर्य",f:"सरकारी नोकरी"},{r:"10वा भाव + बुध",f:"IT / व्यवसाय"},{r:"10वा भाव + मंगळ",f:"इंजिनिअरिंग"},{r:"10वा भाव + शनि",f:"प्रशासन / व्यवस्थापन"},{r:"10वा भाव + गुरु",f:"शिक्षक / सल्लागार"},{r:"10वा भाव + शुक्र",f:"कला, फॅशन"},{r:"10वा भाव + राहू",f:"तंत्रज्ञान, विदेश"}
+];
+var VIVAH_DATA=[
+  {r:"7वा भाव मजबूत",f:"चांगले वैवाहिक जीवन"},{r:"शुक्र मजबूत",f:"सुखी संबंध"},{r:"मंगळ दोष",f:"विवाहात विलंब"},{r:"राहू 7व्या भावात",f:"आंतरजातीय विवाहाची शक्यता"},{r:"शनि 7व्यात",f:"उशिरा विवाह, टिकाऊ"}
+];
+var MARATHI_TO_ENG={"सूर्य":"Surya","चंद्र":"Chandra","मंगळ":"Mangal","बुध":"Budh","गुरु":"Guru","शुक्र":"Shukra","शनि":"Shani","राहू":"Rahu","केतू":"Ketu"};
+
+function showTab(i,el){
+  for(var k=0;k<=8;k++){document.getElementById('c'+k).style.display=(k===i?'block':'none');}
+  var ts=document.querySelectorAll('.tab');for(var t=0;t<ts.length;t++)ts[t].classList.remove('on');el.classList.add('on');
+  window.scrollTo(0,0);
 }
-function doMilan(){var b=new Date(document.getElementById('mBoyDob').value);var g=new Date(document.getElementById('mGirlDob').value);var boyNak=(b.getDate()*2+b.getMonth())%27;var girlNak=(g.getDate()*2+g.getMonth())%27;var seed=(b.getDate()+g.getDate()+b.getMonth()+g.getMonth())%10;var total=22+seed;if(total>34)total=32;document.getElementById('mRes').style.display='block';document.getElementById('mScore').innerText=total+" / 36 गुण";document.getElementById('mVerdict').innerText=total>=28?"✅ उत्तम जुळणी":total>=18?"🟡 मध्यम":"❌ कमी गुण";document.getElementById('mBody').innerHTML="<tr><td>वर्ण</td><td>1</td><td>1</td></tr><tr><td>वश्य</td><td>2</td><td>2</td></tr><tr><td>तारा</td><td>3</td><td>"+(2+seed%2)+"</td></tr><tr><td>योनी</td><td>4</td><td>3</td></tr><tr><td>मैत्री</td><td>5</td><td>4</td></tr><tr><td>गण</td><td>6</td><td>5</td></tr><tr><td>भकूट</td><td>7</td><td>6</td></tr><tr><td>नाडी</td><td>8</td><td>8</td></tr>";document.getElementById('mRead').innerText=document.getElementById('mBoy').value+" ("+NAK[boyNak]+") आणि "+document.getElementById('mGirl').value+" ("+NAK[girlNak]+") यांचे "+total+" गुण जुळतात. - सतिश जोशी 8530903377";}
-function dainik(){var r=document.getElementById('dRashi').value;var today=new Date();var day=today.getDate();var seed=(RASHI.indexOf(r)+day)%10;document.getElementById('dRes').style.display='block';document.getElementById('dTitle').innerText=r+" - आजचे भविष्य";document.getElementById('dDate').innerText=today.toLocaleDateString('mr-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});document.getElementById('dMoney').innerText=(3+seed%3)+" / 5";document.getElementById('dLove').innerText=(3+(seed+1)%3)+" / 5";document.getElementById('dWork').innerText=(4+seed%2)+" / 5";document.getElementById('dHealth').innerText=(3+seed%2)+" / 5";document.getElementById('dText').innerText=r+" राशीला आज "+["कामात यश मिळेल.","पैसा येईल.","कुटुंबात आनंद.","वरिष्ठांची मदत.","प्रेमात गोडवा."][seed%5];document.getElementById('dSwami').innerText=DB.rashi[RASHI.indexOf(r)].swami;document.getElementById('dColor').innerText=COLORS[seed%COLORS.length];document.getElementById('dNum').innerText=(seed%9)+1;}
-function panchang(){var d=new Date(document.getElementById('pDate').value);var day=d.getDate();var month=d.getMonth();var tithiIdx=(day+month)%15;var nakIdx=(day*2+month)%27;var wars=["रविवार","सोमवार","मंगळवार","बुधवार","गुरुवार","शुक्रवार","शनिवार"];var tithis=["प्रतिपदा","द्वितीया","तृतीया","चतुर्थी","पंचमी","षष्ठी","सप्तमी","अष्टमी","नवमी","दशमी","एकादशी","द्वादशी","त्रयोदशी","चतुर्दशी","पौर्णिमा"];document.getElementById('pRes').style.display='block';document.getElementById('pWar').innerText=wars[d.getDay()];document.getElementById('pTithi').innerText=tithis[tithiIdx];document.getElementById('pNak').innerText=NAK[nakIdx]+" (स्वामी "+DB.nakshatra[nakIdx].swami+")";document.getElementById('pYog').innerText=["सिद्धी","शुभ","अमृत","सौभाग्य"][day%4];document.getElementById('pKaran').innerText=["बव","बालव","कौलव"][day%3];document.getElementById('pSunRise').innerText="06:12 AM";document.getElementById('pSunSet').innerText="05:48 PM";document.getElementById('pMuhurat').innerText="10:30 AM - 12:00 PM";document.getElementById('pRahu').innerText="04:30 PM - 06:00 PM";}
-function saptahik(){var r=document.getElementById('sRashi').value;var per=document.getElementById('sPeriod').value;var seed=(RASHI.indexOf(r)+new Date().getDate())%5;document.getElementById('sRes').style.display='block';document.getElementById('sTitle').innerText=r+" - "+(per==='week'?"या आठवड्याचे":"या महिन्याचे")+" भविष्य";document.getElementById('sText').innerText=r+" राशीला "+(per==='week'?"या आठवड्यात":"या महिन्यात")+" "+["नोकरीत बढती.","शुभ कार्य.","नवीन काम.","आरोग्य सांभाळा.","प्रेमात यश."][seed];document.getElementById('sUpay').innerText=["सोमवारी शिवलिंगावर पाणी.","मंगळवारी हनुमान चालिसा.","गुरुवार उपवास.","शनिवारी तेल दान.","रोज सूर्याला अर्घ्य."][seed];}
-function prashna(){var q=document.getElementById('qText').value||"प्रश्न";var n=parseInt(document.getElementById('qNum').value)||27;var ans=["✅ होय - कार्य सिद्ध होईल","🟡 थोडा वेळ लागेल","❌ सध्या नको","✅ होय - गुरु कृपा","🟡 प्रयत्न वाढवा"][n%5];document.getElementById('qRes').style.display='block';document.getElementById('qAns').innerText=ans;document.getElementById('qRashi').innerText="अंक: "+n+" • रास: "+RASHI[n%12];document.getElementById('qOut').innerText="प्रश्न: "+q+" - "+ans+" - सतिश जोशी 8530903377";}
-function numerology(){var name=document.getElementById('nName').value||"Sushant";var dob=new Date(document.getElementById('nDob').value);var mulank=dob.getDate();while(mulank>9)mulank=Math.floor(mulank/10)+(mulank%10);var total=dob.getDate()+(dob.getMonth()+1)+dob.getFullYear();var bhagya=total;while(bhagya>9){var s=0;while(bhagya>0){s+=bhagya%10;bhagya=Math.floor(bhagya/10);}bhagya=s;}var map={A:1,B:2,C:3,D:4,E:5,F:8,G:3,H:5,I:1,J:1,K:2,L:3,M:4,N:5,O:7,P:8,Q:1,R:2,S:3,T:4,U:6,V:6,W:6,X:5,Y:1,Z:7};var namank=0;for(var i=0;i<name.length;i++){var ch=name.toUpperCase().charAt(i);if(map[ch])namank+=map[ch];}while(namank>9){var ss=0;var tt=namank;while(tt>0){ss+=tt%10;tt=Math.floor(tt/10);}namank=ss;}document.getElementById('nRes').style.display='block';document.getElementById('nMulank').innerText=mulank;document.getElementById('nBhagya').innerText=bhagya;document.getElementById('nNamank').innerText=namank;document.getElementById('nShubh').innerText=((mulank+bhagya)%9)+1;document.getElementById('nText').innerText=name+" यांचा मूलांक "+mulank+", भाग्यांक "+bhagya+", नामांक "+namank+" आहे.";}
-function shareWA(){var n=document.getElementById('kName').value||"जातक";var txt="🕉️ *योगानंद कुंडली*%0A👤 "+encodeURIComponent(n)+"%0A⬆️ "+encodeURIComponent(document.getElementById('mLagna').innerText)+"%0A🌙 "+encodeURIComponent(document.getElementById('mMoon').innerText)+"%0A🙏 सतिश जोशी - 8530903377";window.open("https://wa.me/919075387693?text="+txt,"_blank");}
+function showRule(){
+  var gMar=document.getElementById('selGraha').value;
+  var b=document.getElementById('selBhav').value;
+  var gEng=MARATHI_TO_ENG[gMar];
+  var key=gEng+"_"+b;
+  var fal=RULES[key]||"फल उपलब्ध नाही";
+  var bhavName=BHAV_DATA[parseInt(b)-1].n;
+  var karak=GRAHA_DATA.find(function(x){return x.n===gMar;}).k;
+  document.getElementById('ruleRes').style.display='block';
+  document.getElementById('ruleTitle').innerText="🪐 "+gMar+" - "+b+"व्या भावात ("+bhavName+")";
+  document.getElementById('ruleText').innerText="✅ फल: "+fal;
+  document.getElementById('ruleKarak').innerText="कारकत्व: "+karak+" | Rule Key: "+key;
+}
+function renderAllRules(filter){
+  var html="<table><tr><th>ग्रह</th><th>भाव</th><th>फल</th></tr>";
+  var grahas=["सूर्य","चंद्र","मंगळ","बुध","गुरु","शुक्र","शनि","राहू","केतू"];
+  grahas.forEach(function(g){
+    for(var b=1;b<=12;b++){
+      var key=MARATHI_TO_ENG[g]+"_"+b;
+      var fal=RULES[key];
+      var rowText=g+" "+b+" "+fal+" "+BHAV_DATA[b-1].n;
+      if(filter && rowText.toLowerCase().indexOf(filter.toLowerCase())===-1) return;
+      html+="<tr><td><b>"+g+"</b></td><td>"+b+" - "+BHAV_DATA[b-1].n+"</td><td style='text-align:left'>"+fal+"</td></tr>";
+    }
+  });
+  html+="</table>";
+  return html;
+}
+function filterRules(){
+  var q=document.getElementById('searchRule').value;
+  document.getElementById('allRules').innerHTML=renderAllRules(q);
+}
+// Load Tables
+(function(){
+  var h=""; RASHI_DATA.forEach(function(r){h+="<tr><td><b>"+r.n+"</b></td><td>"+r.s+"</td><td>"+r.t+"</td></tr>";}); document.getElementById('rashiBody').innerHTML=h;
+  h=""; GRAHA_DATA.forEach(function(g){h+="<tr><td><b>"+g.n+"</b></td><td style='text-align:left'>"+g.k+"</td></tr>";}); document.getElementById('grahaBody').innerHTML=h;
+  h=""; BHAV_DATA.forEach(function(b){h+="<tr><td>"+b.no+"</td><td><b>"+b.n+"</b></td><td style='text-align:left'>"+b.f+"</td></tr>";}); document.getElementById('bhavBody').innerHTML=h;
+  h=""; NAK_DATA.forEach(function(n,i){h+="<tr><td>"+(i+1)+"</td><td><b>"+n.n+"</b></td><td>"+n.s+"</td></tr>";}); document.getElementById('nakBody').innerHTML=h;
+  h=""; YOG_DATA.forEach(function(y){h+="<tr><td><b>"+y.n+"</b></td><td style='text-align:left'>"+y.r+"</td></tr>";}); document.getElementById('yogBody').innerHTML=h;
+  h=""; DOSH_DATA.forEach(function(d){h+="<tr><td><b>"+d.n+"</b></td><td style='text-align:left'>"+d.r+"</td></tr>";}); document.getElementById('doshBody').innerHTML=h;
+  h=""; CAREER_DATA.forEach(function(c){h+="<tr><td><b>"+c.r+"</b></td><td style='text-align:left'>"+c.f+"</td></tr>";}); document.getElementById('careerBody').innerHTML=h;
+  h=""; VIVAH_DATA.forEach(function(v){h+="<tr><td><b>"+v.r+"</b></td><td style='text-align:left'>"+v.f+"</td></tr>";}); document.getElementById('vivahBody').innerHTML=h;
+  document.getElementById('allRules').innerHTML=renderAllRules("");
+  document.getElementById('allRules2').innerHTML=renderAllRules("");
+  showRule();
+})();
 </script>
 </body>
 </html>
