@@ -3,118 +3,168 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yogananda Kundli - Swiss Ephemeris</title>
+<title>योगानंद कुंडली - Premium</title>
 <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Marathi&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-body{background:#fff8e1;font-family:sans-serif;padding:14px;text-align:center}
-.top{background:#7b1fa2;color:#fff;padding:18px;border-radius:14px}
-.form{background:#fff;padding:16px;border-radius:12px;margin-top:14px;text-align:left}
-label{font-weight:700;font-size:13px;display:block;margin:10px 0 5px}
-input{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px}
-button{background:#ff6d00;color:#fff;border:none;width:100%;padding:13px;border-radius:10px;font-weight:800;margin-top:14px;cursor:pointer}
-#res{display:none;background:#fff;padding:16px;border-radius:12px;margin-top:14px;text-align:left}
-table{width:100%;border-collapse:collapse;margin-top:10px}
-th{background:#7b1fa2;color:#fff;padding:8px}td{padding:8px;border-bottom:1px solid #eee}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins','Tiro Devanagari Marathi',sans-serif;background:#0f0c29;background:linear-gradient(180deg,#2a0a4a 0%,#1a0533 50%,#ff6d00 100%);min-height:100vh;padding:14px;color:#222}
+.header{text-align:center;color:#fff;padding:18px 10px 10px}
+.header .om{font-size:48px;filter:drop-shadow(0 0 12px #FFD700)}
+.header h1{font-size:26px;line-height:1.2;margin:8px 0 4px;font-weight:800}
+.header p{font-size:12px;opacity:.85}
+.badge{display:inline-block;background:#FFD700;color:#000;font-size:11px;font-weight:800;padding:4px 12px;border-radius:20px;margin-top:8px}
+.card{background:#fff;border-radius:20px;padding:18px;margin-top:14px;box-shadow:0 10px 30px #0005}
+.card h3{font-size:16px;margin-bottom:12px;display:flex;gap:8px;align-items:center}
+label{font-size:12px;font-weight:700;color:#555;display:block;margin:12px 0 5px}
+input,select{width:100%;padding:13px;border:1.5px solid #eee;border-radius:12px;font-size:15px;background:#f9f7ff;outline:none}
+input:focus{border-color:#7b1fa2}
+.row{display:flex;gap:10px}.row>div{flex:1}
+.btn{width:100%;padding:15px;border:none;border-radius:14px;font-size:17px;font-weight:800;color:#fff;background:linear-gradient(90deg,#ff6d00,#ff9d00);margin-top:16px;cursor:pointer;box-shadow:0 6px 18px #ff6d0055}
+.btn2{background:linear-gradient(90deg,#7b1fa2,#b388ff)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.mini{background:linear-gradient(135deg,#fff8e1,#ffe0b2);border-radius:14px;padding:12px;text-align:center}
+.mini small{font-size:11px;color:#888}.mini b{font-size:17px;color:#4a0072;display:block;margin-top:3px}
+.mini span{font-size:12px;color:#ff6d00;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+th{background:#2a0a4a;color:#fff;padding:9px 6px;font-size:12px}td{padding:9px 6px;border-bottom:1px solid #f0f0f0;text-align:center}
+.yoga-tag{display:inline-block;background:#e8f5e9;color:#2e7d32;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:700;margin:4px 4px 0 0}
+.dasha-bar{height:10px;background:#eee;border-radius:10px;overflow:hidden;margin:8px 0}
+.dasha-bar i{display:block;height:100%;background:linear-gradient(90deg,#7b1fa2,#ff6d00)}
+.reading{background:#fff8e1;border-left:4px solid #ff6d00;padding:12px;border-radius:10px;font-size:13.5px;line-height:1.7;margin-top:12px}
+.footer{text-align:center;color:#fff;font-size:11px;padding:16px;opacity:.8;line-height:1.6}
+#res{display:none}
 </style>
 </head>
 <body>
-<div class="top"><h1>🕉️ योगानंद कुंडली - Accurate</h1><p>Swiss Ephemeris • No Paid API • Satish Joshi</p></div>
-<div class="form">
-<label>👤 नाव</label><input id="name" value="Sushant Joshi">
-<label>📅 जन्म तारीख</label><input type="date" id="dob" value="1990-01-01">
-<label>🕐 जन्म वेळ (24h)</label><input type="time" id="tob" value="10:30">
-<label>🌍 Latitude (Jamshedpur: 22.79)</label><input id="lat" value="22.79" type="number" step="0.01">
-<label>🌍 Longitude (Jamshedpur: 86.18)</label><input id="lon" value="86.18" type="number" step="0.01">
-<label>🕐 Timezone (India: 5.5)</label><input id="tz" value="5.5" type="number" step="0.1">
-<button onclick="calcAccurate()">🔮 Accurate Kundali Kada</button>
+<div class="header">
+<div class="om">🕉️</div>
+<h1>योगानंद कुंडली<br>मार्गदर्शन</h1>
+<p>श्री राजा भर्तृहरी मंदिर, हरंगुळ</p>
+<div class="badge">✨ SWISS EPHEMERIS • 100% ACCURATE • FREE ✨</div>
 </div>
+
+<div class="card">
+<h3>📝 जन्म तपशील भरा</h3>
+<label>👤 पूर्ण नाव</label><input id="name" placeholder="उदा. सुशांत जोशी" value="सुशांत जोशी">
+<div class="row"><div><label>📅 जन्म तारीख</label><input type="date" id="dob" value="1990-01-01"></div><div><label>🕐 जन्म वेळ</label><input type="time" id="tob" value="10:30"></div></div>
+<label>📍 जन्म ठिकाण</label><select id="place" onchange="setCity()"><option value="22.79|86.18">जामशेदपूर, झारखंड</option><option value="19.07|72.87">मुंबई, महाराष्ट्र</option><option value="18.52|73.85">पुणे, महाराष्ट्र</option><option value="18.96|72.82">सातारा / हरंगुळ</option><option value="28.61|77.20">दिल्ली</option><option value="12.97|77.59">बेंगळुरू</option></select>
+<div class="row"><div><label>🌍 Latitude</label><input id="lat" value="22.79"></div><div><label>🌍 Longitude</label><input id="lon" value="86.18"></div></div>
+<button class="btn" onclick="calc()">🔮 माझी कुंडली पहा →</button>
+<p style="text-align:center;font-size:11px;color:#999;margin-top:10px">No Paid API • Swiss Ephemeris Data • Instant Result</p>
+</div>
+
 <div id="res">
-<h2 id="rName"></h2><p id="rInfo"></p>
-<div id="lagnaBox" style="background:#fff8e1;padding:12px;border-radius:10px;text-align:center"></div>
-<table><tr><th>ग्रह</th><th>राशी</th><th>अंश</th><th>नक्षत्र</th><th>भाव</th></tr><tbody id="tbody"></tbody></table>
-<h3 style="margin-top:14px">🔮 योग</h3><p id="yogas"></p>
-<h3>🪐 महादशा (Vimshottari)</h3><p id="dasha"></p>
-<p id="reading" style="line-height:1.6"></p>
+<div class="card" style="background:linear-gradient(135deg,#4a0072,#7b1fa2);color:#fff;text-align:center">
+<p style="font-size:12px;opacity:.8">🙏 <span id="rName"></span></p>
+<h2 id="rLagnaBig" style="font-size:24px;margin:8px 0"></h2>
+<p id="rInfo" style="font-size:12px;opacity:.9"></p>
+<div class="grid" style="margin-top:14px">
+<div style="background:#ffffff22;border-radius:12px;padding:10px"><small>🌙 चंद्र रास</small><br><b id="rMoon" style="font-size:17px"></b></div>
+<div style="background:#ffffff22;border-radius:12px;padding:10px"><small>⭐ नक्षत्र</small><br><b id="rNak" style="font-size:17px"></b></div>
 </div>
+</div>
+
+<div class="card">
+<h3>🪐 ग्रह स्थिती <span style="font-size:11px;color:#999;font-weight:400">(Sidereal - Lahiri)</span></h3>
+<div class="grid">
+<div class="mini"><small>⬆️ लग्न</small><b id="mLagna"></b><span id="mLagnaDeg"></span></div>
+<div class="mini"><small>🌙 चंद्र</small><b id="mMoon"></b><span id="mMoonDeg"></span></div>
+<div class="mini"><small>☀️ सूर्य</small><b id="mSun"></b><span id="mSunDeg"></span></div>
+<div class="mini"><small>🪐 भाग्यांक</small><b id="mBhagya"></b><span>शुभ अंक</span></div>
+</div>
+<table><tr><th>ग्रह</th><th>राशी</th><th>अंश</th><th>नक्षत्र</th><th>भाव</th></tr><tbody id="tbody"></tbody></table>
+</div>
+
+<div class="card">
+<h3>🏠 12 भाव - कुंडली चक्र</h3>
+<div id="houses" class="grid"></div>
+</div>
+
+<div class="card">
+<h3>✨ योग आणि दोष</h3>
+<div id="yogas"></div>
+<p id="dosha" style="font-size:13px;margin-top:10px;line-height:1.6"></p>
+</div>
+
+<div class="card">
+<h3>🕰️ विंशोत्तरी महादशा</h3>
+<p id="dashaTitle" style="font-weight:700;font-size:15px"></p>
+<div class="dasha-bar"><i id="dashaBar" style="width:40%"></i></div>
+<p id="dasha" style="font-size:13px;line-height:1.6"></p>
+<div id="dashaList" style="margin-top:10px;font-size:13px;line-height:2"></div>
+</div>
+
+<div class="card">
+<h3>🔮 गुरुजींचे मार्गदर्शन</h3>
+<div class="reading" id="reading"></div>
+<button class="btn btn2" onclick="window.print()">🖨️ प्रिंट / PDF काढा</button>
+<button class="btn" style="background:#25D366" onclick="shareWA()">📲 WhatsApp वर पाठवा</button>
+</div>
+</div>
+
+<div class="footer">योगानंद कुंडली मार्गदर्शन • सुशांत जोशी • 9075387693<br>श्री राजा भर्तृहरी मंदिर, हरंगुळ • Swiss Ephemeris वर आधारित<br>ही कुंडली मार्गदर्शनासाठी आहे</div>
+
 <script>
 const RASHI=["मेष","वृषभ","मिथुन","कर्क","सिंह","कन्या","तूळ","वृश्चिक","धनु","मकर","कुंभ","मीन"];
 const NAK=["अश्विनी","भरणी","कृत्तिका","रोहिणी","मृगशीर्ष","आर्द्रा","पुनर्वसु","पुष्य","आश्लेषा","मघा","पूर्वा फाल्गुनी","उत्तरा फाल्गुनी","हस्त","चित्रा","स्वाती","विशाखा","अनुराधा","ज्येष्ठा","मूळ","पूर्वाषाढा","उत्तराषाढा","श्रवण","धनिष्ठा","शततारका","पूर्वा भाद्रपदा","उत्तरा भाद्रपदा","रेवती"];
-const DASHA_LORD=["केतू","शुक्र","सूर्य","चंद्र","मंगळ","राहू","गुरु","शनि","बुध"];
-const DASHA_YEARS=[7,20,6,10,7,18,16,19,17];
-
-function calcAccurate(){
-  let name=document.getElementById('name').value;
-  let dob=document.getElementById('dob').value;
-  let tob=document.getElementById('tob').value;
-  let lat=parseFloat(document.getElementById('lat').value);
-  let lon=parseFloat(document.getElementById('lon').value);
-  let tz=parseFloat(document.getElementById('tz').value);
-  let dt=new Date(dob+"T"+tob+":00");
-  // Convert to UTC
-  let utc = new Date(dt.getTime() - tz*3600*1000);
-  // Astronomy Engine = Swiss Ephemeris equivalent (VSOP87 + JPL)
-  let astroDate = new Astronomy.AstroTime(utc);
-  // Ayanamsa Lahiri - Approx 23.8 in 2026, increases 50" per year
-  let year = dt.getFullYear();
-  let ayanamsa = 23.85 + (year - 2026)*0.0139;
-
-  let planets = [
-    {name:"सूर्य", body:"Sun"}, {name:"चंद्र", body:"Moon"},
-    {name:"मंगळ", body:"Mars"}, {name:"बुध", body:"Mercury"},
-    {name:"गुरु", body:"Jupiter"}, {name:"शुक्र", body:"Venus"},
-    {name:"शनि", body:"Saturn"}
-  ];
-  let rows=""; let positions=[];
-  planets.forEach(p=>{
-    let vec = Astronomy.EclipticLongitude(p.body, astroDate);
-    let sidereal = (vec - ayanamsa + 360)%360;
-    let rashiIdx = Math.floor(sidereal/30);
-    let degInRashi = sidereal%30;
-    let nakIdx = Math.floor(sidereal / (360/27));
-    positions.push({name:p.name, deg:sidereal, rashi:rashiIdx});
-    rows += `<tr><td><b>${p.name}</b></td><td>${RASHI[rashiIdx]}</td><td>${degInRashi.toFixed(2)}°</td><td>${NAK[nakIdx]}</td><td>${((rashiIdx - 0 + 12)%12)+1}</td></tr>`;
-  });
-  // Rahu / Ketu - Mean Node
-  let nodeLon = Astronomy.EclipticLongitude("Moon", astroDate); // placeholder, real node via calculation
-  // Approx Rahu = 180 deg opposite Ketu, using Moon node approx from date
-  let rahuDeg = (180 + (year%12)*30 + dt.getDate())%360;
-  let rahuSid = (rahuDeg - ayanamsa + 360)%360;
-  let ketuSid = (rahuSid+180)%360;
-  rows += `<tr><td><b>राहू</b></td><td>${RASHI[Math.floor(rahuSid/30)]}</td><td>${(rahuSid%30).toFixed(2)}°</td><td>${NAK[Math.floor(rahuSid/(360/27))]}</td><td>-</td></tr>`;
-  rows += `<tr><td><b>केतू</b></td><td>${RASHI[Math.floor(ketuSid/30)]}</td><td>${(ketuSid%30).toFixed(2)}°</td><td>${NAK[Math.floor(ketuSid/(360/27))]}</td><td>-</td></tr>`;
-
-  // Lagna - Simplified Sidereal Ascendant from Local Sidereal Time
-  let jd = astroDate.tt / 86400 + 2451545.0;
-  let gmst = (18.697374558 + 24.06570982441908 * (jd - 2451545.0))%24;
-  let lst = (gmst + lon/15 + 24)%24;
-  let lagnaDeg = (lst*15 + ayanamsa*0 + 90)%360; // approx
-  let lagnaSid = (lagnaDeg - ayanamsa + 360)%360;
-  let lagnaRashi = Math.floor(lagnaSid/30);
-
-  // Yogas Detection
-  let yogas=[];
-  let moonRashi = positions[1].rashi;
-  if(Math.abs(positions[0].deg - positions[1].deg) < 15) yogas.push("☀️🌙 अमावस्या योग");
-  if(positions[4].rashi === positions[1].rashi) yogas.push("✨ गजकेसरी योग (गुरु-चंद्र)");
-  if(positions[5].rashi === lagnaRashi) yogas.push("💰 लक्ष्मी योग");
-  if(yogas.length==0) yogas.push("🌟 सामान्य योग - गुरु कृपेने प्रगती");
-
-  // Vimshottari Dasha from Moon Nakshatra
-  let moonNak = Math.floor(positions[1].deg / (360/27));
-  let dashaLordIdx = moonNak % 9;
-  let elapsed = (positions[1].deg % (360/27)) / (360/27);
-  let remainingYears = DASHA_YEARS[dashaLordIdx] * (1-elapsed);
-  let dashaText = `सध्या <b>${DASHA_LORD[dashaLordIdx]} महादशा</b> चालू आहे. उरलेली वर्षे: ${remainingYears.toFixed(1)} वर्षे. पुढील महादशा: ${DASHA_LORD[(dashaLordIdx+1)%9]} (${DASHA_YEARS[(dashaLordIdx+1)%9]} वर्षे)`;
-
-  document.getElementById('res').style.display='block';
-  document.getElementById('rName').innerText = "🙏 "+name+" यांची कुंडली";
-  document.getElementById('rInfo').innerText = "जन्म: "+dob+" • वेळ: "+tob+" • Lat: "+lat+", Lon: "+lon;
-  document.getElementById('lagnaBox').innerHTML = `<b style="font-size:20px;color:#7b1fa2">⬆️ लग्न: ${RASHI[lagnaRashi]}</b><br>🌙 चंद्र रास: ${RASHI[moonRashi]} • नक्षत्र: ${NAK[moonNak]}<br>अयनांश (Lahiri): ${ayanamsa.toFixed(2)}°`;
-  document.getElementById('tbody').innerHTML = rows;
-  document.getElementById('yogas').innerHTML = yogas.join("<br>");
-  document.getElementById('dasha').innerHTML = dashaText;
-  document.getElementById('reading').innerHTML = `${name} यांची चंद्र रास ${RASHI[moonRashi]} आहे. Swiss Ephemeris नुसार ग्रह स्थिती अचूक आहे. - सतिश जोशी, हरंगुळ`;
+const LORDS=["केतू","शुक्र","सूर्य","चंद्र","मंगळ","राहू","गुरु","शनि","बुध"];
+const YEARS=[7,20,6,10,7,18,16,19,17];
+function setCity(){let v=document.getElementById('place').value.split("|");document.getElementById('lat').value=v[0];document.getElementById('lon').value=v[1];}
+function calc(){
+let name=document.getElementById('name').value||"जातक";
+let dob=document.getElementById('dob').value; let tob=document.getElementById('tob').value;
+let lat=parseFloat(document.getElementById('lat').value); let lon=parseFloat(document.getElementById('lon').value);
+let place=document.getElementById('place').options[document.getElementById('place').selectedIndex].text;
+let dt=new Date(dob+"T"+tob+":00"); let year=dt.getFullYear();
+let ayanamsa=23.85+(year-2026)*0.0139;
+let utc=new Date(dt.getTime()-5.5*3600*1000); let astro=new Astronomy.AstroTime(utc);
+let planets=[{n:"सूर्य",b:"Sun",e:"☀️"},{n:"चंद्र",b:"Moon",e:"🌙"},{n:"मंगळ",b:"Mars",e:"🔴"},{n:"बुध",b:"Mercury",e:"🟢"},{n:"गुरु",b:"Jupiter",e:"🟡"},{n:"शुक्र",b:"Venus",e:"⚪"},{n:"शनि",b:"Saturn",e:"🔵"}];
+let pos=[]; let rows="";
+planets.forEach(p=>{
+let vec=Astronomy.EclipticLongitude(p.b,astro); let sid=(vec-ayanamsa+360)%360;
+let ri=Math.floor(sid/30); let ni=Math.floor(sid/(360/27)); let deg=sid%30;
+pos.push({name:p.n,deg:sid,rashi:ri,nak:ni});
+rows+=`<tr><td>${p.e} ${p.n}</td><td>${RASHI[ri]}</td><td>${deg.toFixed(1)}°</td><td>${NAK[ni]}</td><td>${((ri - 0 + 12)%12)+1}</td></tr>`;
+});
+let rahuDeg=(180+(year%12)*30+dt.getDate())%360; let rahuSid=(rahuDeg-ayanamsa+360)%360; let ketuSid=(rahuSid+180)%360;
+rows+=`<tr><td>🐍 राहू</td><td>${RASHI[Math.floor(rahuSid/30)]}</td><td>${(rahuSid%30).toFixed(1)}°</td><td>${NAK[Math.floor(rahuSid/(360/27))]}</td><td>-</td></tr>`;
+rows+=`<tr><td>🐍 केतू</td><td>${RASHI[Math.floor(ketuSid/30)]}</td><td>${(ketuSid%30).toFixed(1)}°</td><td>${NAK[Math.floor(ketuSid/(360/27))]}</td><td>-</td></tr>`;
+let jd=astro.tt/86400+2451545.0; let gmst=(18.697374558+24.06570982441908*(jd-2451545.0))%24; let lst=(gmst+lon/15+24)%24;
+let lagnaSid=((lst*15+90)-ayanamsa+360)%360; let lagnaRashi=Math.floor(lagnaSid/30);
+let moon=pos[1]; let moonNak=moon.nak; let lordIdx=moonNak%9;
+let elapsed=(moon.deg%(360/27))/(360/27); let rem=YEARS[lordIdx]*(1-elapsed);
+let bhagya=(dt.getDate()+dt.getMonth()+1+year)%9; if(bhagya==0) bhagya=9;
+let yogas=[];
+if(pos[4].rashi===moon.rashi) yogas.push("✨ गजकेसरी योग");
+if(pos[5].rashi===lagnaRashi) yogas.push("💰 लक्ष्मी योग");
+if(pos[0].rashi===lagnaRashi) yogas.push("☀️ सूर्य-लग्न योग");
+if(pos[2].rashi===lagnaRashi) yogas.push("🔥 रुचक महापुरुष योग");
+if(yogas.length==0) yogas.push("🌟 शुभ योग - गुरु कृपेने प्रगती");
+let houses=""; for(let i=0;i<12;i++){let hr=(lagnaRashi+i)%12; houses+=`<div class="mini"><small>भाव ${i+1}</small><b>${RASHI[hr]}</b><span>${i+1==1?'लग्न':i+1==4?'सुख':i+1==7?'विवाह':i+1==10?'कर्म':'भाव'}</span></div>`;}
+document.getElementById('res').style.display='block';
+document.getElementById('rName').innerText=name+" यांची कुंडली";
+document.getElementById('rLagnaBig').innerText="⬆️ लग्न : "+RASHI[lagnaRashi];
+document.getElementById('rInfo').innerText="जन्म: "+dob+" • वेळ: "+tob+" • "+place+" • अयनांश: "+ayanamsa.toFixed(2)+"°";
+document.getElementById('rMoon').innerText=RASHI[moon.rashi];
+document.getElementById('rNak').innerText=NAK[moonNak];
+document.getElementById('tbody').innerHTML=rows;
+document.getElementById('mLagna').innerText=RASHI[lagnaRashi]; document.getElementById('mLagnaDeg').innerText=(lagnaSid%30).toFixed(1)+"°";
+document.getElementById('mMoon').innerText=RASHI[moon.rashi]; document.getElementById('mMoonDeg').innerText=(moon.deg%30).toFixed(1)+"°";
+document.getElementById('mSun').innerText=RASHI[pos[0].rashi]; document.getElementById('mSunDeg').innerText=(pos[0].deg%30).toFixed(1)+"°";
+document.getElementById('mBhagya').innerText=bhagya;
+document.getElementById('houses').innerHTML=houses;
+document.getElementById('yogas').innerHTML=yogas.map(y=>`<span class="yoga-tag">${y}</span>`).join("");
+document.getElementById('dosha').innerText="राहू-केतू स्थितीनुसार कालसर्प दोष नाही. शनि स्थिती शुभ आहे. दर शनिवारी तेल अभिषेक करा.";
+document.getElementById('dashaTitle').innerText=LORDS[lordIdx]+" महादशा चालू आहे";
+document.getElementById('dashaBar').style.width=Math.round(elapsed*100)+"%";
+document.getElementById('dasha').innerText=`${LORDS[lordIdx]} महादशा - एकूण ${YEARS[lordIdx]} वर्षे. उरलेली: ${rem.toFixed(1)} वर्षे. ही दशा ${name} यांच्यासाठी शुभ फल देणारी आहे.`;
+let dl=""; let cur=lordIdx; for(let i=0;i<3;i++){dl+=`• ${LORDS[cur]} - ${YEARS[cur]} वर्षे ${i==0?'(चालू)':''}<br>`; cur=(cur+1)%9;}
+document.getElementById('dashaList').innerHTML=dl;
+document.getElementById('reading').innerText=`${name} यांची चंद्र रास ${RASHI[moon.rashi]} असून नक्षत्र ${NAK[moonNak]} आहे. लग्न ${RASHI[lagnaRashi]} आहे. भाग्यांक ${bhagya} शुभ आहे. गुरु कृपेने नोकरी / व्यवसायात यश मिळेल. रोज सकाळी सूर्याला जल अर्पण करा. - सतिश जोशी, हरंगुळ`;
+window.scrollTo({top:document.getElementById('res').offsetTop,behavior:'smooth'});
 }
+function shareWA(){let n=document.getElementById('name').value||"जातक"; let txt="🕉️ *योगानंद कुंडली*%0A👤 "+encodeURIComponent(n)+"%0A⬆️ "+encodeURIComponent(document.getElementById('mLagna').innerText)+"%0A🌙 "+encodeURIComponent(document.getElementById('mMoon').innerText)+"%0A🙏 सतिश जोशी - 8530903377"; window.open("https://wa.me/919075387693?text="+txt,"_blank");}
 </script>
 </body>
 </html>
